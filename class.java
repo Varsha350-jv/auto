@@ -1,16 +1,14 @@
 import java.time.Duration;
-import org.openqa.selenium.*;
-import org.openqa.selenium.chrome.*;
-import org.openqa.selenium.support.ui.*;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
-public class Ioncudos {
 
+public class IonCudos {
     public static void main(String[] args) throws Exception {
-
-        String username = "YOUR_EMAIL";
-        String password = "YOUR_PASSWORD";
-        String expectedTitle = "IONERP";
-
+        String username = "vvce24ise0108@vvce.ac.in", password = "", expectedTitle = "IONERP";
         WebDriver driver = new ChromeDriver();
 
         try {
@@ -18,26 +16,16 @@ public class Ioncudos {
             driver.get("https://vvce.ion-education.in/login");
 
             WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-
-            wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("username")))
-                .sendKeys(username);
-
+            wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("username"))).sendKeys(username);
             driver.findElement(By.id("password")).sendKeys(password);
-
             driver.findElement(By.xpath("//button[@type='submit' and normalize-space()='Sign In']")).click();
 
             Thread.sleep(3000);
+            String actualTitle = driver.getTitle();
+            boolean isPass = expectedTitle.equals(actualTitle);
 
-            String actual = driver.getTitle();
-            boolean pass = expectedTitle.equals(actual);
-
-            System.out.println("RESULT: " + (pass ? "PASS" : "FAIL")
-                    + " (Actual Title: " + actual + ")");
-
-            if (!pass) {
-                throw new AssertionError("Login verification failed!");
-            }
-
+            System.out.println("RESULT: " + (isPass ? "PASS" : "FAIL") + " (Actual Title: " + actualTitle + ")");
+            if (!isPass) throw new AssertionError("Expected: " + expectedTitle + ", Actual: " + actualTitle);
         } finally {
             driver.quit();
         }
